@@ -1,362 +1,1411 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sohrab Ahmed — Databricks Lakehouse & Delta Lake</title>
-  <meta name="description" content="Sohrab Ahmed — Data Engineering Advisor specializing in Databricks Lakehouse, Delta Lake, real-time platforms with Kafka & Flink.">
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230c0c0c'/><text y='.78em' x='50%' text-anchor='middle' font-size='70' font-family='monospace' fill='%2300ff9d'>$</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-</head>
-<body>
-  <!-- Noise overlay -->
-  <div class="noise"></div>
+  <title>Sohrab Ahmed — Data Platform Architect &amp; Senior Data Engineer</title>
+  <meta name="description" content="MD Sohrab Ahmed — Data Platform Architect & Senior Data Engineer in Kuala Lumpur specializing in Databricks Lakehouse, Delta Lake, real-time Kafka & Flink streaming, multi-cloud FinOps, and AI-driven engineering workflows." />
 
-  <!-- Top Bar -->
-  <header class="topbar">
-    <div class="logo">sohrab@data</div>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#impact">Impact</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="top-actions">
-      <a href="resume_md_sohrab_ahmed.pdf" class="btn-resume" target="_blank">Resume</a>
-      <button id="theme-btn" title="Toggle theme">☾</button>
-      <button id="cmd-btn" title="Command Palette (Ctrl+K)">⌘K</button>
-      <button id="menu-btn" class="mobile-only" title="Menu">☰</button>
+  <!-- OpenGraph Meta Tags -->
+  <meta property="og:title" content="Sohrab Ahmed — Data Platform Architect & Senior Data Engineer" />
+  <meta property="og:description" content="Designing scalable data platforms, Databricks Lakehouse architectures, and sub-minute Kafka & Flink streaming systems." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sohrabahmed.github.io/" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sohrab Ahmed — Data Platform Architect & Senior Data Engineer" />
+  <meta name="twitter:description" content="Databricks Lakehouse, Delta Lake, Kafka + Flink streaming, multi-cloud FinOps, and AI-driven data engineering." />
+
+  <!-- JSON-LD Person Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "MD Sohrab Ahmed",
+    "alternateName": "Sohrab Ahmed",
+    "jobTitle": "Senior Data Engineer & Data Platform Architect",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "SEEK"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Kuala Lumpur",
+      "addressCountry": "MY"
+    },
+    "email": "mailto:sohrabahmed@outlook.com",
+    "url": "https://sohrabahmed.github.io/",
+    "sameAs": [
+      "https://linkedin.com/in/sohrabahmed",
+      "https://github.com/sohrabahmed"
+    ],
+    "knowsAbout": [
+      "Databricks Lakehouse",
+      "Delta Lake",
+      "Apache Kafka",
+      "Apache Flink",
+      "Apache Spark",
+      "Unity Catalog",
+      "AWS",
+      "Microsoft Azure",
+      "FinOps",
+      "Data Platform Architecture"
+    ]
+  }
+  </script>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='8' fill='%23111111'/><text y='.74em' x='50%' text-anchor='middle' font-size='60' font-family='Helvetica Neue, sans-serif' font-weight='700' fill='%23D9381E'>S</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ========== Swiss Architectural Blueprint Design Tokens ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* Architectural Paper (Light Mode Default) */
+      --bg: #FFFFFF;
+      --bg-alt: #F8F8F7;
+      --surface: #FFFFFF;
+      --surface-hover: #F2F2F0;
+      --border: #E4E4E2;
+      --border-strong: #C9C9C5;
+      --ink: #111111;
+      --ink-secondary: #5A5A58;
+      --ink-muted: #7A7A76;
+      --accent: #D9381E;
+      --accent-soft: rgba(217, 56, 30, 0.08);
+      --accent-border: rgba(217, 56, 30, 0.30);
+      --status: #059669;
+      --status-soft: rgba(5, 150, 105, 0.12);
+      --header-glass: rgba(255, 255, 255, 0.92);
+      --blueprint-line: rgba(17, 17, 17, 0.045);
+
+      /* Adaptive System Console (Light) */
+      --console-bg: #F8F8F7;
+      --console-header: #F0F0EE;
+      --console-ink: #111111;
+      --console-muted: #5A5A58;
+      --console-accent: #D9381E;
+      --console-ok: #059669;
+    }
+
+    [data-theme="dark"] {
+      /* Blueprint Slate (Dark Mode) */
+      --bg: #0E1013;
+      --bg-alt: #13161B;
+      --surface: #13161B;
+      --surface-hover: #1A1E25;
+      --border: #1F242B;
+      --border-strong: #313844;
+      --ink: #F3F4F6;
+      --ink-secondary: #A1A7B3;
+      --ink-muted: #7C8494;
+      --accent: #F0523A;
+      --accent-soft: rgba(240, 82, 58, 0.12);
+      --accent-border: rgba(240, 82, 58, 0.38);
+      --status: #10B981;
+      --status-soft: rgba(16, 185, 129, 0.15);
+      --header-glass: rgba(14, 16, 19, 0.92);
+      --blueprint-line: rgba(243, 244, 246, 0.035);
+
+      /* Adaptive System Console (Dark) */
+      --console-bg: #0B0D10;
+      --console-header: #13161B;
+      --console-ink: #F3F4F6;
+      --console-muted: #9CA3AF;
+      --console-accent: #F0523A;
+      --console-ok: #10B981;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      transition: background-color 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+
+    section[id] {
+      scroll-margin-top: 88px;
+    }
+
+    .font-display {
+      font-family: 'Helvetica Neue', 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* ========== Subtle Architectural Drafting Grid ========== */
+    .drafting-bg {
+      background-image:
+        linear-gradient(to right, var(--blueprint-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--blueprint-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* ========== Live Status Pulse ========== */
+    @keyframes status-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.45); }
+      70% { box-shadow: 0 0 0 6px rgba(5, 150, 105, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: var(--status);
+      animation: status-pulse 2.2s infinite;
+      flex-shrink: 0;
+    }
+
+    /* ========== Navigation & Interactive States ========== */
+    .nav-link {
+      color: var(--ink-secondary);
+      position: relative;
+      transition: color 0.15s ease;
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--ink);
+    }
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -22px;
+      height: 2px;
+      background-color: var(--accent);
+    }
+
+    /* ========== Architecture Stage Selector ========== */
+    .arch-stage-btn {
+      background-color: var(--surface);
+      color: var(--ink-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease;
+      text-align: left;
+      cursor: pointer;
+    }
+    .arch-stage-btn:hover {
+      background-color: var(--surface-hover);
+      color: var(--ink);
+    }
+    .arch-stage-btn[aria-selected="true"] {
+      background-color: var(--bg-alt);
+      color: var(--ink);
+      box-shadow: inset 0 2px 0 0 var(--accent);
+    }
+    .arch-stage-btn[aria-selected="true"] .stage-num {
+      color: var(--accent);
+    }
+
+    /* ========== Skill Tags ========== */
+    .spec-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--ink-secondary);
+      border-radius: 4px;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .spec-tag:hover {
+      border-color: var(--accent-border);
+      color: var(--ink);
+    }
+
+    /* ========== Console Scrollbar ========== */
+    .console-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .console-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .console-scroll::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 3px;
+    }
+
+    /* ========== Command Palette Active Row ========== */
+    .cmd-item-active {
+      background-color: var(--surface-hover);
+      color: var(--ink) !important;
+    }
+
+    /* ========== Focus & Toast ========== */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    #toast {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    /* ========== Reduced Motion ========== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .status-dot {
+        animation: none;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-[#D9381E]/15 selection:text-[#D9381E]">
+
+  <!-- ==================== 1. Sticky Architectural Header ==================== -->
+  <header class="sticky top-0 z-50 border-b backdrop-blur-md" style="background-color: var(--header-glass); border-color: var(--border);">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <!-- Brand Mark -->
+      <a href="#" class="flex items-center gap-3 group" aria-label="Sohrab Ahmed Home">
+        <span class="flex h-7 w-7 items-center justify-center rounded-sm font-mono text-xs font-semibold text-white" style="background-color: var(--accent);">SA</span>
+        <div class="flex flex-col leading-none">
+          <span class="font-display text-sm font-bold tracking-tight" style="color: var(--ink);">SOHRAB AHMED</span>
+          <span class="font-mono text-[10px] tracking-widest mt-0.5" style="color: var(--ink-muted);">DATA PLATFORM ARCHITECT</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium uppercase tracking-wider" aria-label="Primary navigation">
+        <a href="#impact" class="nav-link" data-section="impact">Impact</a>
+        <a href="#architecture" class="nav-link" data-section="architecture">Architecture</a>
+        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#credentials" class="nav-link" data-section="credentials">Credentials</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2">
+        <a href="resume_md_sohrab_ahmed.pdf" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-mono text-xs font-medium transition-colors"
+           style="border-color: var(--border); color: var(--ink); background-color: var(--surface);"
+           onmouseover="this.style.borderColor='var(--accent)'; this.style.color='var(--accent)';"
+           onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--ink)';">
+          <span>Resume</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <button id="cmd-btn" type="button" title="Command Palette (Ctrl+K)" aria-label="Open command palette"
+                class="inline-flex items-center justify-center rounded-md border px-2.5 py-1.5 font-mono text-xs transition-colors cursor-pointer"
+                style="border-color: var(--border); color: var(--ink-secondary); background-color: var(--surface);">
+          ⌘K
+        </button>
+
+        <button id="theme-btn" type="button" title="Toggle Architectural Paper / Blueprint Slate" aria-label="Toggle color theme"
+                class="inline-flex h-8 w-8 items-center justify-center rounded-md border transition-colors cursor-pointer"
+                style="border-color: var(--border); color: var(--ink-secondary); background-color: var(--surface);">
+        </button>
+
+        <button id="menu-btn" type="button" title="Menu" aria-label="Toggle mobile navigation" aria-expanded="false" aria-controls="mobile-nav"
+                class="inline-flex md:hidden h-8 w-8 items-center justify-center rounded-md border transition-colors cursor-pointer"
+                style="border-color: var(--border); color: var(--ink-secondary); background-color: var(--surface);">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden md:hidden border-t px-4 py-3 space-y-1" style="background-color: var(--surface); border-color: var(--border);">
+      <a href="#impact" class="block rounded-md px-3 py-2 font-mono text-xs uppercase tracking-wider nav-link">01 / Impact</a>
+      <a href="#architecture" class="block rounded-md px-3 py-2 font-mono text-xs uppercase tracking-wider nav-link">02 / Architecture</a>
+      <a href="#experience" class="block rounded-md px-3 py-2 font-mono text-xs uppercase tracking-wider nav-link">03 / Experience</a>
+      <a href="#skills" class="block rounded-md px-3 py-2 font-mono text-xs uppercase tracking-wider nav-link">04 / Skills</a>
+      <a href="#credentials" class="block rounded-md px-3 py-2 font-mono text-xs uppercase tracking-wider nav-link">05 / Credentials</a>
+      <a href="#contact" class="block rounded-md px-3 py-2 font-mono text-xs uppercase tracking-wider nav-link">06 / Contact</a>
+      <a href="resume_md_sohrab_ahmed.pdf" target="_blank" rel="noopener noreferrer" class="block rounded-md px-3 py-2 font-mono text-xs uppercase tracking-wider font-semibold" style="color: var(--accent);">Download Resume ↗</a>
+    </nav>
   </header>
 
-  <!-- Mobile Nav -->
-  <div id="mobile-nav" class="hidden">
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#experience">Experience</a>
-    <a href="#impact">Impact</a>
-    <a href="#architecture">Architecture</a>
-    <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
-  </div>
+  <main>
+    <!-- ==================== 2. Hero Section (Split Editorial + System Console) ==================== -->
+    <section class="drafting-bg border-b" style="border-color: var(--border);">
+      <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="status-bar">
-      <span class="pulse"></span>
-      <span id="live-status">Currently shipping · Real-time platform at SEEK</span>
-    </div>
+          <!-- Left Column: Editorial Introduction -->
+          <div class="lg:col-span-6 space-y-6">
+            <!-- Live Status Pill -->
+            <div class="inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 font-mono text-[11px]"
+                 style="background-color: var(--surface); border-color: var(--border); color: var(--ink-secondary);">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Currently shipping · Real-time Lakehouse Platform at SEEK, Kuala Lumpur</span>
+            </div>
 
-    <!-- Particle canvas -->
-    <canvas id="particles"></canvas>
+            <!-- Geometric Headline -->
+            <h1 class="font-display text-3xl sm:text-5xl font-bold leading-[1.08]" style="color: var(--ink);">
+              Designing scalable data platforms &amp; real-time lakehouse systems.
+            </h1>
 
-    <div class="terminal-window">
-      <div class="terminal-header">
-        <span class="dot red"></span>
-        <span class="dot yellow"></span>
-        <span class="dot green"></span>
-        <span class="title">sohrab@data — zsh</span>
-      </div>
-      <div class="terminal-body" id="terminal-body">
-        <div id="terminal-output"></div>
-        <div class="input-line">
-          <span class="prompt">sohrab@data:~$</span>
-          <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" />
-          <span class="cursor">▋</span>
+            <!-- Concise Intro Paragraph -->
+            <p class="text-base leading-relaxed max-w-xl" style="color: var(--ink-secondary);">
+              Senior Data Engineer &amp; Platform Architect focused on <strong class="font-semibold" style="color: var(--ink);">Databricks Lakehouse</strong>, <strong class="font-semibold" style="color: var(--ink);">Delta Lake</strong>, and high-throughput <strong class="font-semibold" style="color: var(--ink);">Kafka + Flink</strong> streaming across AWS &amp; Azure—combining strict data governance, FinOps discipline, and AI-driven engineering workflows.
+            </p>
+
+            <!-- Primary CTAs + Social Icon Links -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="resume_md_sohrab_ahmed.pdf" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+                 style="background-color: var(--accent);">
+                <span>Download Resume</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </a>
+
+              <a href="#architecture"
+                 class="inline-flex items-center gap-2 rounded-md border px-4 py-2.5 text-sm font-medium transition-colors"
+                 style="border-color: var(--border-strong); background-color: var(--surface); color: var(--ink);"
+                 onmouseover="this.style.backgroundColor='var(--surface-hover)';"
+                 onmouseout="this.style.backgroundColor='var(--surface)';">
+                <span>Explore Architecture</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+
+              <div class="flex items-center gap-2 pl-1">
+                <a href="https://github.com/sohrabahmed" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" title="GitHub"
+                   class="inline-flex h-10 w-10 items-center justify-center rounded-md border transition-colors"
+                   style="border-color: var(--border); background-color: var(--surface); color: var(--ink-secondary);"
+                   onmouseover="this.style.borderColor='var(--ink)'; this.style.color='var(--ink)';"
+                   onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--ink-secondary)';">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                </a>
+
+                <a href="https://linkedin.com/in/sohrabahmed" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn"
+                   class="inline-flex h-10 w-10 items-center justify-center rounded-md border transition-colors"
+                   style="border-color: var(--border); background-color: var(--surface); color: var(--ink-secondary);"
+                   onmouseover="this.style.borderColor='var(--ink)'; this.style.color='var(--ink)';"
+                   onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--ink-secondary)';">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Architectural System Console -->
+          <div class="lg:col-span-6">
+            <div class="rounded-lg border overflow-hidden" style="border-color: var(--border-strong); background-color: var(--console-bg);">
+              <!-- Console Title Bar -->
+              <div class="flex items-center justify-between border-b px-4 py-2.5" style="background-color: var(--console-header); border-color: var(--border);">
+                <div class="flex items-center gap-2 font-mono text-[11px]" style="color: var(--console-muted);">
+                  <span class="inline-block h-2 w-2 rounded-full" style="background-color: var(--console-accent);" aria-hidden="true"></span>
+                  <span class="font-semibold" style="color: var(--console-ink);">SYSTEM CONSOLE</span>
+                  <span>/ sohrab@data</span>
+                </div>
+                <button id="sound-toggle" type="button" aria-label="Toggle console key sounds"
+                        class="inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer"
+                        style="border-color: var(--border); color: var(--console-muted); background-color: var(--surface);">
+                  <span id="sound-label">SFX: OFF</span>
+                </button>
+              </div>
+
+              <!-- Quick Command Chips -->
+              <div class="flex flex-wrap items-center gap-1.5 border-b px-4 py-2" style="border-color: var(--border); background-color: var(--surface);">
+                <span class="font-mono text-[10px] uppercase tracking-wider mr-1" style="color: var(--ink-muted);">CMD:</span>
+                <button type="button" data-cmd="whoami" class="cmd-chip rounded border px-2 py-0.5 font-mono text-[11px] transition-colors cursor-pointer" style="border-color: var(--border); color: var(--ink-secondary);">whoami</button>
+                <button type="button" data-cmd="impact" class="cmd-chip rounded border px-2 py-0.5 font-mono text-[11px] transition-colors cursor-pointer" style="border-color: var(--border); color: var(--ink-secondary);">impact</button>
+                <button type="button" data-cmd="platform" class="cmd-chip rounded border px-2 py-0.5 font-mono text-[11px] transition-colors cursor-pointer" style="border-color: var(--border); color: var(--ink-secondary);">platform</button>
+                <button type="button" data-cmd="delta" class="cmd-chip rounded border px-2 py-0.5 font-mono text-[11px] transition-colors cursor-pointer" style="border-color: var(--border); color: var(--ink-secondary);">delta</button>
+                <button type="button" data-cmd="certs" class="cmd-chip rounded border px-2 py-0.5 font-mono text-[11px] transition-colors cursor-pointer" style="border-color: var(--border); color: var(--ink-secondary);">certs</button>
+                <button type="button" data-cmd="contact" class="cmd-chip rounded border px-2 py-0.5 font-mono text-[11px] transition-colors cursor-pointer" style="border-color: var(--border); color: var(--ink-secondary);">contact</button>
+                <button type="button" data-cmd="clear" class="cmd-chip rounded border px-2 py-0.5 font-mono text-[11px] transition-colors cursor-pointer" style="border-color: var(--border); color: var(--ink-muted);">clear</button>
+              </div>
+
+              <!-- Console Output & Input -->
+              <div id="console-body" class="console-scroll h-[300px] sm:h-[320px] overflow-y-auto p-4 font-mono text-xs leading-relaxed cursor-text" style="color: var(--console-ink);">
+                <div id="console-output" class="space-y-1.5"></div>
+                <div class="mt-2 flex items-center gap-2">
+                  <span class="shrink-0 font-semibold" style="color: var(--console-accent);">sohrab@data:~$</span>
+                  <input type="text" id="console-input" autocomplete="off" spellcheck="false" aria-label="System console command input"
+                         class="w-full bg-transparent outline-none font-mono text-xs" style="color: var(--console-ink);" placeholder="type 'help' or press Tab..." />
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- About -->
-  <section id="about" class="section reveal">
-    <h2><span class="hash">#</span> about</h2>
-    <div class="content">
-      <p>I design and build <strong>scalable data platforms</strong>, real-time pipelines, and modern lakehouse architectures across AWS, Azure, Cloudera, and Databricks.</p>
-      <p>My work focuses on <strong>Databricks Lakehouse</strong>, <strong>Delta Lake</strong>, high-throughput streaming (Kafka + Flink), data quality, governance, cost optimization, and enabling engineering teams through reusable frameworks and clear platform standards.</p>
-      <p class="fun-fact">💡 Fun fact: I still get excited when a pipeline goes from “hours” to “sub-minute”.</p>
-    </div>
-  </section>
+    <!-- ==================== 3. Section 01 / IMPACT (4-Column Hairline Grid) ==================== -->
+    <section id="impact" class="border-b" style="border-color: var(--border);">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div class="mb-8 flex items-baseline justify-between border-b pb-4" style="border-color: var(--border);">
+          <div>
+            <span class="font-mono text-xs font-semibold tracking-widest uppercase" style="color: var(--accent);">01 / IMPACT</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1" style="color: var(--ink);">Measurable Platform Outcomes</h2>
+          </div>
+          <span class="hidden sm:inline font-mono text-xs" style="color: var(--ink-muted);">SPEC.01</span>
+        </div>
 
-  <!-- Skills -->
-  <section id="skills" class="section reveal">
-    <h2><span class="hash">#</span> skills</h2>
-    <div class="skills-grid">
-      <div class="skill-group">
-        <h3>Lakehouse & Platforms</h3>
-        <div class="tags">
-          <span>Databricks</span><span>Unity Catalog</span><span>DQX</span><span>Genie</span>
-          <span>Delta Lake</span><span>Apache Spark</span><span>Snowflake</span>
+        <!-- 4-Column Exposed 1px Hairline Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l" style="border-color: var(--border);">
+          <!-- Metric 1 -->
+          <div class="border-r border-b p-6 flex flex-col justify-between" style="border-color: var(--border); background-color: var(--surface);">
+            <div>
+              <div class="font-mono text-3xl sm:text-4xl font-bold tracking-tight mb-3" style="color: var(--accent);">Sub-minute</div>
+              <h3 class="font-display text-base font-bold mb-1" style="color: var(--ink);">Real-time Data Platform</h3>
+              <p class="font-mono text-[11px] mb-4" style="color: var(--ink-muted);">Flink · Kafka MSK · Databricks</p>
+            </div>
+            <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+              Reduced critical data latency from hours to sub-minute for high-throughput operational workloads.
+            </p>
+          </div>
+
+          <!-- Metric 2 -->
+          <div class="border-r border-b p-6 flex flex-col justify-between" style="border-color: var(--border); background-color: var(--surface);">
+            <div>
+              <div class="font-mono text-3xl sm:text-4xl font-bold tracking-tight mb-3" style="color: var(--ink);">84%</div>
+              <h3 class="font-display text-base font-bold mb-1" style="color: var(--ink);">Defect Reduction</h3>
+              <p class="font-mono text-[11px] mb-4" style="color: var(--ink-muted);">Delta Lake · Azure Databricks</p>
+            </div>
+            <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+              Production lakehouse with ACID transactions, time travel, and proactive quality rules.
+            </p>
+          </div>
+
+          <!-- Metric 3 -->
+          <div class="border-r border-b p-6 flex flex-col justify-between" style="border-color: var(--border); background-color: var(--surface);">
+            <div>
+              <div class="font-mono text-3xl sm:text-4xl font-bold tracking-tight mb-3" style="color: var(--ink);">30%</div>
+              <h3 class="font-display text-base font-bold mb-1" style="color: var(--ink);">Cloud Cost Savings</h3>
+              <p class="font-mono text-[11px] mb-4" style="color: var(--ink-muted);">Synapse Serverless · FinOps</p>
+            </div>
+            <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+              Migrated legacy SAS Enterprise APAC reporting to serverless architecture for 500+ users.
+            </p>
+          </div>
+
+          <!-- Metric 4 -->
+          <div class="border-r border-b p-6 flex flex-col justify-between" style="border-color: var(--border); background-color: var(--surface);">
+            <div>
+              <div class="font-mono text-3xl sm:text-4xl font-bold tracking-tight mb-3" style="color: var(--ink);">+20%</div>
+              <h3 class="font-display text-base font-bold mb-1" style="color: var(--ink);">Delivery Velocity</h3>
+              <p class="font-mono text-[11px] mb-4" style="color: var(--ink-muted);">Unity Catalog · Claude Code · DQX</p>
+            </div>
+            <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+              Onboarded 5+ squads and built closed-loop AI-driven Git PR automation workflows.
+            </p>
+          </div>
         </div>
       </div>
-      <div class="skill-group">
-        <h3>Real-time & Streaming</h3>
-        <div class="tags">
-          <span>Apache Kafka</span><span>AWS MSK</span><span>Apache Flink</span>
-          <span>Spark Structured Streaming</span>
+    </section>
+
+    <!-- ==================== 4. Section 02 / ARCHITECTURE (Interactive 6-Stage Blueprint) ==================== -->
+    <section id="architecture" class="border-b" style="border-color: var(--border); background-color: var(--bg-alt);">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div class="mb-8 flex items-baseline justify-between border-b pb-4" style="border-color: var(--border);">
+          <div>
+            <span class="font-mono text-xs font-semibold tracking-widest uppercase" style="color: var(--accent);">02 / ARCHITECTURE</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1" style="color: var(--ink);">Interactive 6-Stage Blueprint Pipeline</h2>
+          </div>
+          <span class="hidden sm:inline font-mono text-xs" style="color: var(--ink-muted);">SELECT STAGE TO INSPECT</span>
+        </div>
+
+        <!-- 6-Stage Hairline Selector Bar -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-t border-l" style="border-color: var(--border);" role="tablist" aria-label="Architecture pipeline stages">
+          <button type="button" role="tab" aria-selected="true" data-stage="ingest" class="arch-stage-btn border-r border-b p-4" style="border-color: var(--border);">
+            <div class="stage-num font-mono text-xs font-semibold mb-1">01</div>
+            <div class="font-display text-sm font-bold">Ingest</div>
+            <div class="font-mono text-[10px] mt-1 truncate" style="color: var(--ink-muted);">Kafka · MSK</div>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-stage="process" class="arch-stage-btn border-r border-b p-4" style="border-color: var(--border);">
+            <div class="stage-num font-mono text-xs font-semibold mb-1">02</div>
+            <div class="font-display text-sm font-bold">Process</div>
+            <div class="font-mono text-[10px] mt-1 truncate" style="color: var(--ink-muted);">Flink · Spark</div>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-stage="lakehouse" class="arch-stage-btn border-r border-b p-4" style="border-color: var(--border);">
+            <div class="stage-num font-mono text-xs font-semibold mb-1">03</div>
+            <div class="font-display text-sm font-bold">Lakehouse</div>
+            <div class="font-mono text-[10px] mt-1 truncate" style="color: var(--ink-muted);">Delta · UC</div>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-stage="trust" class="arch-stage-btn border-r border-b p-4" style="border-color: var(--border);">
+            <div class="stage-num font-mono text-xs font-semibold mb-1">04</div>
+            <div class="font-display text-sm font-bold">Trust</div>
+            <div class="font-mono text-[10px] mt-1 truncate" style="color: var(--ink-muted);">DQX · ABC</div>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-stage="enable" class="arch-stage-btn border-r border-b p-4" style="border-color: var(--border);">
+            <div class="stage-num font-mono text-xs font-semibold mb-1">05</div>
+            <div class="font-display text-sm font-bold">Enable</div>
+            <div class="font-mono text-[10px] mt-1 truncate" style="color: var(--ink-muted);">Genie · AI</div>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-stage="optimize" class="arch-stage-btn border-r border-b p-4" style="border-color: var(--border);">
+            <div class="stage-num font-mono text-xs font-semibold mb-1">06</div>
+            <div class="font-display text-sm font-bold">Optimize</div>
+            <div class="font-mono text-[10px] mt-1 truncate" style="color: var(--ink-muted);">FinOps · S3</div>
+          </button>
+        </div>
+
+        <!-- Architectural Detail Panel -->
+        <div id="arch-detail-panel" role="tabpanel" class="border-x border-b p-6 sm:p-8" style="border-color: var(--border); background-color: var(--surface);">
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-5 space-y-3">
+              <div class="flex items-center gap-2 font-mono text-xs" style="color: var(--accent);">
+                <span id="arch-code">STAGE 01</span>
+                <span>//</span>
+                <span id="arch-role-label">EVENT INGESTION</span>
+              </div>
+              <h3 id="arch-title" class="font-display text-2xl font-bold" style="color: var(--ink);">Ingest</h3>
+              <p id="arch-desc" class="text-sm leading-relaxed" style="color: var(--ink-secondary);"></p>
+            </div>
+
+            <div class="lg:col-span-3 space-y-2 border-t pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6" style="border-color: var(--border);">
+              <div class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--ink-muted);">Core Stack</div>
+              <div id="arch-stack" class="flex flex-wrap gap-1.5 pt-1"></div>
+            </div>
+
+            <div class="lg:col-span-4 space-y-2 border-t pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6" style="border-color: var(--border);">
+              <div class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--ink-muted);">Key Design Principles</div>
+              <ul id="arch-principles" class="space-y-2 pt-1 text-sm" style="color: var(--ink-secondary);"></ul>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="skill-group">
-        <h3>Cloud & Storage</h3>
-        <div class="tags">
-          <span>AWS</span><span>Azure</span><span>S3</span><span>Redshift</span>
-          <span>Synapse</span><span>ADF</span><span>Data Factory</span>
+    </section>
+
+    <!-- ==================== 5. Section 03 / EXPERIENCE (2-Column Editorial Timeline) ==================== -->
+    <section id="experience" class="border-b" style="border-color: var(--border);">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div class="mb-10 flex items-baseline justify-between border-b pb-4" style="border-color: var(--border);">
+          <div>
+            <span class="font-mono text-xs font-semibold tracking-widest uppercase" style="color: var(--accent);">03 / EXPERIENCE</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1" style="color: var(--ink);">Engineering Career</h2>
+          </div>
+          <span class="hidden sm:inline font-mono text-xs" style="color: var(--ink-muted);">2015 — PRESENT</span>
+        </div>
+
+        <div class="divide-y" style="border-color: var(--border);">
+          <!-- SEEK -->
+          <article class="grid grid-cols-1 gap-4 py-8 lg:grid-cols-12" style="border-color: var(--border);">
+            <div class="lg:col-span-4 space-y-1">
+              <div class="font-mono text-xs font-semibold" style="color: var(--accent);">Dec 2024 – Present</div>
+              <h3 class="font-display text-lg font-bold" style="color: var(--ink);">SEEK · Kuala Lumpur</h3>
+              <p class="font-mono text-xs" style="color: var(--ink-muted);">Senior Data Engineer</p>
+            </div>
+            <div class="lg:col-span-8">
+              <ul class="space-y-2.5 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+                <li class="flex gap-3"><span class="font-mono" style="color: var(--accent);">—</span><span>Architected high-throughput real-time platform using Apache Flink, Kafka (MSK), and Databricks — reduced latency from hours to <strong class="font-semibold" style="color: var(--ink);">sub-minute</strong>.</span></li>
+                <li class="flex gap-3"><span class="font-mono" style="color: var(--accent);">—</span><span>Built AI-driven workflows with Claude Code to automate ETL, DQX checks, and deployments with closed-loop Git PRs.</span></li>
+                <li class="flex gap-3"><span class="font-mono" style="color: var(--accent);">—</span><span>Engineered centralized data quality &amp; observability framework using Databricks DQX; enabled self-service analytics via Databricks Genie.</span></li>
+                <li class="flex gap-3"><span class="font-mono" style="color: var(--accent);">—</span><span>Onboarded 5+ engineering squads to Databricks Lakehouse (+20% feature delivery) and led FinOps initiatives (S3 lifecycle + cluster optimization).</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- FedEx -->
+          <article class="grid grid-cols-1 gap-4 py-8 lg:grid-cols-12" style="border-color: var(--border);">
+            <div class="lg:col-span-4 space-y-1">
+              <div class="font-mono text-xs" style="color: var(--ink-muted);">Aug 2023 – Dec 2024</div>
+              <h3 class="font-display text-lg font-bold" style="color: var(--ink);">FedEx · Hyderabad</h3>
+              <p class="font-mono text-xs" style="color: var(--ink-muted);">Senior Data Engineer</p>
+            </div>
+            <div class="lg:col-span-8">
+              <ul class="space-y-2.5 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+                <li class="flex gap-3"><span class="font-mono" style="color: var(--ink-muted);">—</span><span>Built metadata-driven ABC (Audit, Balance, Control) framework improving data quality and reliability.</span></li>
+                <li class="flex gap-3"><span class="font-mono" style="color: var(--ink-muted);">—</span><span>Led re-architecture of MARS platform using Azure Databricks + Unity Catalog.</span></li>
+                <li class="flex gap-3"><span class="font-mono" style="color: var(--ink-muted);">—</span><span>Migrated SAS Enterprise APAC reporting to Synapse serverless — <strong class="font-semibold" style="color: var(--ink);">~30% cost reduction</strong> for 500+ users.</span></li>
+                <li class="flex gap-3"><span class="font-mono" style="color: var(--ink-muted);">—</span><span>Implemented data lineage, governance policies, and CI/CD standards.</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- PPG Industries -->
+          <article class="grid grid-cols-1 gap-4 py-8 lg:grid-cols-12" style="border-color: var(--border);">
+            <div class="lg:col-span-4 space-y-1">
+              <div class="font-mono text-xs" style="color: var(--ink-muted);">Nov 2019 – Nov 2022</div>
+              <h3 class="font-display text-lg font-bold" style="color: var(--ink);">PPG Industries · Malaysia</h3>
+              <p class="font-mono text-xs" style="color: var(--ink-muted);">Senior Data Engineer</p>
+            </div>
+            <div class="lg:col-span-8">
+              <ul class="space-y-2.5 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+                <li class="flex gap-3"><span class="font-mono" style="color: var(--ink-muted);">—</span><span>Built scalable Delta Lake platform supporting ACID transactions, schema evolution, time travel, and SCD Type 1/2.</span></li>
+                <li class="flex gap-3"><span class="font-mono" style="color: var(--ink-muted);">—</span><span>Reduced data defects by <strong class="font-semibold" style="color: var(--ink);">84%</strong> through proactive quality rules and monitoring.</span></li>
+                <li class="flex gap-3"><span class="font-mono" style="color: var(--ink-muted);">—</span><span>Developed metadata-driven ingestion pipelines across Azure and Snowflake; implemented CI/CD for Databricks and ADF (-90% manual effort).</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Earlier Roles -->
+          <article class="grid grid-cols-1 gap-4 py-8 lg:grid-cols-12" style="border-color: var(--border);">
+            <div class="lg:col-span-4 space-y-1">
+              <div class="font-mono text-xs" style="color: var(--ink-muted);">2015 – 2019</div>
+              <h3 class="font-display text-lg font-bold" style="color: var(--ink);">Earlier Roles</h3>
+              <p class="font-mono text-xs" style="color: var(--ink-muted);">India (Hyderabad · Bengaluru · Gurugram)</p>
+            </div>
+            <div class="lg:col-span-8">
+              <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+                <strong class="font-semibold" style="color: var(--ink);">Neustar</strong> (Big Data Engineer) · <strong class="font-semibold" style="color: var(--ink);">Sphota</strong> (Data Engineer) · <strong class="font-semibold" style="color: var(--ink);">Cognizant / American Express</strong> (Programmer Analyst) — Spark, Hive, Hadoop, large-scale ETL, and risk analytics.
+              </p>
+            </div>
+          </article>
         </div>
       </div>
-      <div class="skill-group">
-        <h3>Languages & Engineering</h3>
-        <div class="tags">
-          <span>Python</span><span>SQL</span><span>Scala</span><span>PySpark</span>
-          <span>CI/CD</span><span>Airflow</span><span>DevOps</span>
+    </section>
+
+    <!-- ==================== 6. Section 04 / SKILLS (Structured Architectural Matrix) ==================== -->
+    <section id="skills" class="border-b" style="border-color: var(--border); background-color: var(--bg-alt);">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div class="mb-8 flex items-baseline justify-between border-b pb-4" style="border-color: var(--border);">
+          <div>
+            <span class="font-mono text-xs font-semibold tracking-widest uppercase" style="color: var(--accent);">04 / SKILLS</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1" style="color: var(--ink);">Technical Matrix</h2>
+          </div>
+          <span class="hidden sm:inline font-mono text-xs" style="color: var(--ink-muted);">5 DOMAINS</span>
+        </div>
+
+        <div class="border-t border-l" style="border-color: var(--border);">
+          <!-- Row 1 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 border-r border-b" style="border-color: var(--border); background-color: var(--surface);">
+            <div class="md:col-span-4 p-5 border-b md:border-b-0 md:border-r font-mono text-xs font-semibold uppercase tracking-wider flex items-center" style="border-color: var(--border); color: var(--ink);">
+              Lakehouse &amp; Platforms
+            </div>
+            <div class="md:col-span-8 p-5 flex flex-wrap gap-2">
+              <span class="spec-tag">Databricks</span><span class="spec-tag">Unity Catalog</span><span class="spec-tag">Delta Lake</span><span class="spec-tag">DQX</span><span class="spec-tag">Genie</span><span class="spec-tag">Apache Spark</span><span class="spec-tag">Snowflake</span><span class="spec-tag">Microsoft Fabric</span>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 border-r border-b" style="border-color: var(--border); background-color: var(--surface);">
+            <div class="md:col-span-4 p-5 border-b md:border-b-0 md:border-r font-mono text-xs font-semibold uppercase tracking-wider flex items-center" style="border-color: var(--border); color: var(--ink);">
+              Real-time &amp; Streaming
+            </div>
+            <div class="md:col-span-8 p-5 flex flex-wrap gap-2">
+              <span class="spec-tag">Apache Kafka</span><span class="spec-tag">AWS MSK</span><span class="spec-tag">Apache Flink</span><span class="spec-tag">Spark Structured Streaming</span>
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 border-r border-b" style="border-color: var(--border); background-color: var(--surface);">
+            <div class="md:col-span-4 p-5 border-b md:border-b-0 md:border-r font-mono text-xs font-semibold uppercase tracking-wider flex items-center" style="border-color: var(--border); color: var(--ink);">
+              Cloud &amp; Infrastructure
+            </div>
+            <div class="md:col-span-8 p-5 flex flex-wrap gap-2">
+              <span class="spec-tag">AWS</span><span class="spec-tag">Microsoft Azure</span><span class="spec-tag">S3</span><span class="spec-tag">ADLS Gen2</span><span class="spec-tag">Redshift</span><span class="spec-tag">Synapse Analytics</span><span class="spec-tag">Azure Data Factory</span><span class="spec-tag">Terraform</span>
+            </div>
+          </div>
+
+          <!-- Row 4 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 border-r border-b" style="border-color: var(--border); background-color: var(--surface);">
+            <div class="md:col-span-4 p-5 border-b md:border-b-0 md:border-r font-mono text-xs font-semibold uppercase tracking-wider flex items-center" style="border-color: var(--border); color: var(--ink);">
+              Engineering &amp; AI
+            </div>
+            <div class="md:col-span-8 p-5 flex flex-wrap gap-2">
+              <span class="spec-tag">Python</span><span class="spec-tag">SQL</span><span class="spec-tag">Scala</span><span class="spec-tag">PySpark</span><span class="spec-tag">Claude Code</span><span class="spec-tag">LangChain</span><span class="spec-tag">LangGraph</span><span class="spec-tag">Airflow</span><span class="spec-tag">CI/CD</span>
+            </div>
+          </div>
+
+          <!-- Row 5 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 border-r border-b" style="border-color: var(--border); background-color: var(--surface);">
+            <div class="md:col-span-4 p-5 border-b md:border-b-0 md:border-r font-mono text-xs font-semibold uppercase tracking-wider flex items-center" style="border-color: var(--border); color: var(--ink);">
+              Governance &amp; Leadership
+            </div>
+            <div class="md:col-span-8 p-5 flex flex-wrap gap-2">
+              <span class="spec-tag">Data Quality</span><span class="spec-tag">Lineage</span><span class="spec-tag">Metadata Frameworks</span><span class="spec-tag">FinOps</span><span class="spec-tag">Mentoring</span><span class="spec-tag">SAFe 6 Agile</span><span class="spec-tag">Power BI</span>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="skill-group">
-        <h3>Quality, Governance & Leadership</h3>
-        <div class="tags">
-          <span>Data Quality</span><span>Lineage</span><span>Metadata Frameworks</span>
-          <span>FinOps</span><span>Mentoring</span><span>SAFe Agile</span>
+    </section>
+
+    <!-- ==================== 7. Section 05 / CREDENTIALS ==================== -->
+    <section id="credentials" class="border-b" style="border-color: var(--border);">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 space-y-12">
+        <div class="flex items-baseline justify-between border-b pb-4" style="border-color: var(--border);">
+          <div>
+            <span class="font-mono text-xs font-semibold tracking-widest uppercase" style="color: var(--accent);">05 / CREDENTIALS</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1" style="color: var(--ink);">Education &amp; Certifications</h2>
+          </div>
+          <span class="hidden sm:inline font-mono text-xs" style="color: var(--ink-muted);">VERIFIED</span>
+        </div>
+
+        <!-- Education 2-Column Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l" style="border-color: var(--border);">
+          <div class="border-r border-b p-6" style="border-color: var(--border); background-color: var(--surface);">
+            <div class="font-mono text-xs font-semibold mb-2" style="color: var(--accent);">2023</div>
+            <h3 class="font-display text-base font-bold mb-1" style="color: var(--ink);">M.Tech – Computing Systems and Infrastructure</h3>
+            <p class="text-sm" style="color: var(--ink-secondary);">BITS Pilani, India</p>
+          </div>
+          <div class="border-r border-b p-6" style="border-color: var(--border); background-color: var(--surface);">
+            <div class="font-mono text-xs mb-2" style="color: var(--ink-muted);">2014</div>
+            <h3 class="font-display text-base font-bold mb-1" style="color: var(--ink);">B.Tech – Computer Science and Engineering</h3>
+            <p class="text-sm" style="color: var(--ink-secondary);">Uttar Pradesh Technical University, India</p>
+          </div>
+        </div>
+
+        <!-- Certifications 3-Column Hairline Grid -->
+        <div>
+          <h3 class="font-mono text-xs uppercase tracking-widest mb-4" style="color: var(--ink-muted);">Industry Certifications (9)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l" style="border-color: var(--border);">
+            <div class="border-r border-b p-4 text-sm flex items-start gap-2.5" style="border-color: var(--border); background-color: var(--surface); color: var(--ink-secondary);">
+              <span class="font-mono text-xs mt-0.5" style="color: var(--accent);">01</span>
+              <span>Databricks Certified Data Engineer Professional</span>
+            </div>
+            <div class="border-r border-b p-4 text-sm flex items-start gap-2.5" style="border-color: var(--border); background-color: var(--surface); color: var(--ink-secondary);">
+              <span class="font-mono text-xs mt-0.5" style="color: var(--accent);">02</span>
+              <span>Databricks Certified Platform Architect</span>
+            </div>
+            <div class="border-r border-b p-4 text-sm flex items-start gap-2.5" style="border-color: var(--border); background-color: var(--surface); color: var(--ink-secondary);">
+              <span class="font-mono text-xs mt-0.5" style="color: var(--accent);">03</span>
+              <span>Microsoft Certified Azure Data Engineer</span>
+            </div>
+            <div class="border-r border-b p-4 text-sm flex items-start gap-2.5" style="border-color: var(--border); background-color: var(--surface); color: var(--ink-secondary);">
+              <span class="font-mono text-xs mt-0.5" style="color: var(--accent);">04</span>
+              <span>Azure Developer</span>
+            </div>
+            <div class="border-r border-b p-4 text-sm flex items-start gap-2.5" style="border-color: var(--border); background-color: var(--surface); color: var(--ink-secondary);">
+              <span class="font-mono text-xs mt-0.5" style="color: var(--accent);">05</span>
+              <span>Power BI Data Analyst Associate</span>
+            </div>
+            <div class="border-r border-b p-4 text-sm flex items-start gap-2.5" style="border-color: var(--border); background-color: var(--surface); color: var(--ink-secondary);">
+              <span class="font-mono text-xs mt-0.5" style="color: var(--accent);">06</span>
+              <span>Azure Fundamentals</span>
+            </div>
+            <div class="border-r border-b p-4 text-sm flex items-start gap-2.5" style="border-color: var(--border); background-color: var(--surface); color: var(--ink-secondary);">
+              <span class="font-mono text-xs mt-0.5" style="color: var(--accent);">07</span>
+              <span>Cloudera CCA Spark and Hadoop Developer</span>
+            </div>
+            <div class="border-r border-b p-4 text-sm flex items-start gap-2.5" style="border-color: var(--border); background-color: var(--surface); color: var(--ink-secondary);">
+              <span class="font-mono text-xs mt-0.5" style="color: var(--accent);">08</span>
+              <span>SAFe 6 Practitioner</span>
+            </div>
+            <div class="border-r border-b p-4 text-sm flex items-start gap-2.5" style="border-color: var(--border); background-color: var(--surface); color: var(--ink-secondary);">
+              <span class="font-mono text-xs mt-0.5" style="color: var(--accent);">09</span>
+              <span>Microsoft Certified Trainer (MCT)</span>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="skill-group">
-        <h3>Other Tools</h3>
-        <div class="tags">
-          <span>Power BI</span><span>Braze</span><span>Claude Code</span>
-          <span>Hive</span><span>Hadoop</span><span>Cloudera</span>
+    </section>
+
+    <!-- ==================== 8. Section 06 / CONTACT ==================== -->
+    <section id="contact" style="background-color: var(--bg-alt);">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
+          <div class="lg:col-span-5 space-y-3">
+            <span class="font-mono text-xs font-semibold tracking-widest uppercase" style="color: var(--accent);">06 / CONTACT</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold" style="color: var(--ink);">Direct Channels</h2>
+            <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+              Available for conversations on Databricks Lakehouse architecture, real-time streaming platforms, and data engineering leadership.
+            </p>
+            <div class="pt-2 font-mono text-xs" style="color: var(--ink-muted);">
+              LOCATION: KUALA LUMPUR, MALAYSIA
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 border-t border-l" style="border-color: var(--border);">
+            <!-- Email -->
+            <div class="flex items-center justify-between gap-4 border-r border-b p-5" style="border-color: var(--border); background-color: var(--surface);">
+              <div class="min-w-0">
+                <div class="font-mono text-[10px] uppercase tracking-wider" style="color: var(--ink-muted);">Email</div>
+                <a href="mailto:sohrabahmed@outlook.com" class="block truncate text-sm font-medium hover:underline mt-0.5" style="color: var(--ink);">sohrabahmed@outlook.com</a>
+              </div>
+              <button type="button" data-copy="sohrabahmed@outlook.com" aria-label="Copy email address"
+                      class="copy-btn shrink-0 rounded-md border px-3 py-1.5 font-mono text-xs transition-colors cursor-pointer"
+                      style="border-color: var(--border); background-color: var(--bg-alt); color: var(--ink);">
+                Copy
+              </button>
+            </div>
+
+            <!-- LinkedIn -->
+            <a href="https://linkedin.com/in/sohrabahmed" target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-between gap-4 border-r border-b p-5 transition-colors"
+               style="border-color: var(--border); background-color: var(--surface);"
+               onmouseover="this.style.backgroundColor='var(--surface-hover)';"
+               onmouseout="this.style.backgroundColor='var(--surface)';">
+              <div class="min-w-0">
+                <div class="font-mono text-[10px] uppercase tracking-wider" style="color: var(--ink-muted);">LinkedIn</div>
+                <span class="block truncate text-sm font-medium mt-0.5" style="color: var(--ink);">linkedin.com/in/sohrabahmed</span>
+              </div>
+              <span class="font-mono text-xs font-medium" style="color: var(--accent);">Open ↗</span>
+            </a>
+
+            <!-- GitHub -->
+            <a href="https://github.com/sohrabahmed" target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-between gap-4 border-r border-b p-5 transition-colors"
+               style="border-color: var(--border); background-color: var(--surface);"
+               onmouseover="this.style.backgroundColor='var(--surface-hover)';"
+               onmouseout="this.style.backgroundColor='var(--surface)';">
+              <div class="min-w-0">
+                <div class="font-mono text-[10px] uppercase tracking-wider" style="color: var(--ink-muted);">GitHub</div>
+                <span class="block truncate text-sm font-medium mt-0.5" style="color: var(--ink);">github.com/sohrabahmed</span>
+              </div>
+              <span class="font-mono text-xs font-medium" style="color: var(--accent);">Open ↗</span>
+            </a>
+          </div>
         </div>
       </div>
+    </section>
+  </main>
+
+  <!-- ==================== Footer ==================== -->
+  <footer class="border-t py-8" style="border-color: var(--border); background-color: var(--bg);">
+    <div class="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-2 px-4 sm:px-6 lg:px-8 font-mono text-xs" style="color: var(--ink-muted);">
+      <span>SOHRAB AHMED // DATA PLATFORM ARCHITECT</span>
+      <span>KUALA LUMPUR · <span id="year"></span></span>
     </div>
-  </section>
-
-  <!-- Experience -->
-  <section id="experience" class="section reveal">
-    <h2><span class="hash">#</span> experience</h2>
-
-    <div class="job">
-      <div class="job-header">
-        <h3>SEEK · Kuala Lumpur</h3>
-        <span class="date">Dec 2024 – Present</span>
-      </div>
-      <ul>
-        <li>Architected high-throughput real-time platform using Apache Flink, Kafka (MSK) and Databricks — reduced latency from hours to <strong>sub-minute</strong></li>
-        <li>Built AI-driven workflows with Claude Code to automate ETL, DQX checks and deployments with closed-loop Git PRs</li>
-        <li>Engineered centralized data quality & observability framework using Databricks DQX</li>
-        <li>Enabled self-service analytics via Databricks Genie (AI semantic layer)</li>
-        <li>Onboarded 5+ engineering squads to Databricks Lakehouse and accelerated feature delivery by ~20%</li>
-        <li>Led FinOps initiatives (S3 lifecycle policies + cluster optimization)</li>
-      </ul>
-    </div>
-
-    <div class="job">
-      <div class="job-header">
-        <h3>FedEx · Hyderabad</h3>
-        <span class="date">Aug 2023 – Dec 2024</span>
-      </div>
-      <ul>
-        <li>Built metadata-driven ABC (Audit, Balance, Control) framework improving data quality and reliability</li>
-        <li>Led re-architecture of MARS platform using Azure Databricks + Unity Catalog</li>
-        <li>Migrated SAS Enterprise APAC reporting to Synapse serverless — ~30% cost reduction for 500+ users</li>
-        <li>Implemented data lineage, governance policies and CI/CD standards</li>
-      </ul>
-    </div>
-
-    <div class="job">
-      <div class="job-header">
-        <h3>PPG Industries · Malaysia</h3>
-        <span class="date">Nov 2019 – Nov 2022</span>
-      </div>
-      <ul>
-        <li>Built scalable Delta Lake platform supporting ACID transactions, schema evolution, time travel and SCD Type 1/2</li>
-        <li>Reduced data defects by <strong>84%</strong> through proactive quality rules and monitoring</li>
-        <li>Developed metadata-driven ingestion pipelines across Azure and Snowflake</li>
-        <li>Implemented CI/CD for Databricks and ADF — reduced manual effort by 90%</li>
-      </ul>
-    </div>
-
-    <div class="job muted-job">
-      <div class="job-header">
-        <h3>Earlier Roles</h3>
-        <span class="date">2015 – 2019</span>
-      </div>
-      <p>Neustar · Sphota · Cognizant (American Express client) — focused on Spark, Hive, Hadoop, data quality frameworks, large-scale ETL and risk analytics.</p>
-    </div>
-  </section>
-
-  <!-- Impact -->
-  <section id="impact" class="section reveal">
-    <h2><span class="hash">#</span> impact</h2>
-    <div class="cards">
-      <div class="card">
-        <div class="metric">sub-minute</div>
-        <h3>Real-time Data Platform</h3>
-        <p class="meta">Flink · Kafka · Databricks</p>
-        <p>Designed a high-throughput streaming platform that reduced critical data latency from hours to sub-minute for business decision-making.</p>
-      </div>
-      <div class="card">
-        <div class="metric">AI + Git</div>
-        <h3>AI-Driven Automation</h3>
-        <p class="meta">Claude Code · DQX · Git PRs</p>
-        <p>Closed-loop system that automates ETL, quality checks and creates pull requests — significantly improving engineering velocity.</p>
-      </div>
-      <div class="card">
-        <div class="metric">84%</div>
-        <h3>Delta Lake Platform</h3>
-        <p class="meta">Delta Lake · Azure Databricks</p>
-        <p>Production lakehouse with ACID, time travel and SCD support. Delivered 84% reduction in data defects.</p>
-      </div>
-      <div class="card">
-        <div class="metric">+20%</div>
-        <h3>Platform Enablement</h3>
-        <p class="meta">Unity Catalog · Standards · Mentoring</p>
-        <p>Onboarded 5+ squads to Databricks Lakehouse and improved feature delivery speed by approximately 20%.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Architecture -->
-  <section id="architecture" class="section reveal">
-    <h2><span class="hash">#</span> architecture</h2>
-    <p class="section-intro">How I typically design modern data platforms</p>
-
-    <div class="arch-grid">
-      <div class="arch-card" data-flow>
-        <div class="arch-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-            <circle cx="12" cy="12" r="3"/>
-          </svg>
-        </div>
-        <h3>Ingest</h3>
-        <p>High-volume event streams from Kafka / MSK, APIs, and operational databases. Designed for exactly-once semantics and backpressure handling.</p>
-        <div class="arch-tags">Kafka · MSK · Debezium</div>
-        <div class="flow-dots"></div>
-      </div>
-
-      <div class="arch-card" data-flow>
-        <div class="arch-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-          </svg>
-        </div>
-        <h3>Process</h3>
-        <p>Stateful stream processing with Apache Flink and Spark Structured Streaming. Complex event processing, windowing, and real-time enrichment.</p>
-        <div class="arch-tags">Flink · Spark Streaming</div>
-        <div class="flow-dots"></div>
-      </div>
-
-      <div class="arch-card" data-flow>
-        <div class="arch-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
-            <polyline points="9 22 9 12 15 12 15 22"/>
-          </svg>
-        </div>
-        <h3>Lakehouse</h3>
-        <p>Delta Lake as the foundation — ACID, time travel, schema evolution, and SCD. Governed by Unity Catalog for fine-grained access and lineage.</p>
-        <div class="arch-tags">Delta Lake · Unity Catalog</div>
-        <div class="flow-dots"></div>
-      </div>
-
-      <div class="arch-card" data-flow>
-        <div class="arch-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
-            <polyline points="22 4 12 14.01 9 11.01"/>
-          </svg>
-        </div>
-        <h3>Trust</h3>
-        <p>Continuous data quality with Databricks DQX, observability, and automated remediation. Metadata-driven frameworks for audit & control.</p>
-        <div class="arch-tags">DQX · Lineage · Observability</div>
-        <div class="flow-dots"></div>
-      </div>
-
-      <div class="arch-card" data-flow>
-        <div class="arch-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M12 2a4 4 0 014 4v2a4 4 0 01-8 0V6a4 4 0 014-4z"/>
-            <path d="M16 14c1.5 0 3 1 3 3v3H5v-3c0-2 1.5-3 3-3"/>
-            <circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/>
-          </svg>
-        </div>
-        <h3>Enable</h3>
-        <p>Self-service via Databricks Genie + semantic layers. AI-assisted pipelines and platform standards that let squads move fast safely.</p>
-        <div class="arch-tags">Genie · Claude Code · Standards</div>
-        <div class="flow-dots"></div>
-      </div>
-
-      <div class="arch-card" data-flow>
-        <div class="arch-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>
-          </svg>
-        </div>
-        <h3>Optimize</h3>
-        <p>FinOps baked in — intelligent clustering, S3 lifecycle policies, and continuous cost observability without sacrificing performance.</p>
-        <div class="arch-tags">FinOps · Auto-optimize</div>
-        <div class="flow-dots"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Education -->
-  <section id="education" class="section reveal">
-    <h2><span class="hash">#</span> education</h2>
-    <div class="edu-grid">
-      <div class="edu-card">
-        <h3>M.Tech – Computing Systems and Infrastructure</h3>
-        <p class="meta">BITS Pilani, India · 2023</p>
-      </div>
-      <div class="edu-card">
-        <h3>B.Tech – Computer Science and Engineering</h3>
-        <p class="meta">Uttar Pradesh Technical University, India · 2014</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Certifications -->
-  <section class="section reveal">
-    <h2><span class="hash">#</span> certifications</h2>
-    <div class="certs">
-      <span>Databricks Certified Data Engineer Professional</span>
-      <span>Databricks Certified Platform Architect</span>
-      <span>Microsoft Azure Data Engineer</span>
-      <span>Microsoft Azure Developer</span>
-      <span>Power BI Data Analyst</span>
-      <span>Azure Fundamentals</span>
-      <span>Cloudera CCA Spark and Hadoop Developer</span>
-      <span>SAFe 6 Practitioner</span>
-      <span>Microsoft Certified Trainer (MCT)</span>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact" class="section reveal">
-    <h2><span class="hash">#</span> contact</h2>
-    <div class="contact-box">
-      <p>📍 Kuala Lumpur, Malaysia</p>
-      <p>📧 <a href="mailto:sohrabahmed@outlook.com">sohrabahmed@outlook.com</a></p>
-      <p>📱 +60 111 262 5189</p>
-      <p>🔗 <a href="https://linkedin.com/in/sohrabahmed" target="_blank">linkedin.com/in/sohrabahmed</a></p>
-    </div>
-  </section>
-
-  <footer>
-    <p>sohrab@data · Built with care · <span id="year"></span></p>
   </footer>
 
-  <button id="back-to-top" title="Back to top">↑</button>
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"
+       class="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none rounded-md border px-4 py-2 font-mono text-xs"
+       style="background-color: var(--ink); color: var(--bg); border-color: var(--border);">
+    Copied to clipboard
+  </div>
 
-  <div id="cmd-palette" class="hidden">
-    <div class="cmd-box">
-      <input type="text" id="cmd-input" placeholder="Type a command or search..." autocomplete="off" />
-      <div id="cmd-results"></div>
+  <!-- ==================== Command Palette (⌘K) ==================== -->
+  <div id="cmd-palette" role="dialog" aria-modal="true" aria-label="Command Palette"
+       class="fixed inset-0 z-50 hidden items-start justify-center bg-black/50 backdrop-blur-xs pt-[14vh] px-4">
+    <div class="w-full max-w-lg overflow-hidden rounded-lg border" style="background-color: var(--surface); border-color: var(--border-strong);">
+      <div class="flex items-center gap-3 border-b px-4 py-3" style="border-color: var(--border);">
+        <span class="font-mono text-xs font-semibold" style="color: var(--accent);">⌘K</span>
+        <input type="text" id="cmd-input" placeholder="Jump to section or run action..." autocomplete="off" aria-label="Search command palette"
+               class="w-full bg-transparent text-sm outline-none" style="color: var(--ink);" />
+        <kbd class="rounded border px-1.5 py-0.5 font-mono text-[10px]" style="border-color: var(--border); color: var(--ink-muted);">ESC</kbd>
+      </div>
+      <div id="cmd-results" class="max-h-72 overflow-y-auto p-1.5 space-y-0.5" role="listbox"></div>
+      <div class="flex items-center justify-between border-t px-4 py-2 font-mono text-[10px] uppercase tracking-wider" style="border-color: var(--border); color: var(--ink-muted); background-color: var(--bg-alt);">
+        <span>↑↓ navigate · ↵ select</span>
+        <span>Swiss Blueprint</span>
+      </div>
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script>
+    // ==================== 1. Theme Persistence (Architectural Paper / Blueprint Slate) ====================
+    const html = document.documentElement;
+    const themeBtn = document.getElementById('theme-btn');
+
+    const sunSvg = `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
+    const moonSvg = `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+
+    function setTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      themeBtn.innerHTML = theme === 'dark' ? sunSvg : moonSvg;
+      try { localStorage.setItem('swiss-theme', theme); } catch (e) {}
+    }
+
+    function toggleTheme() {
+      setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+
+    themeBtn.addEventListener('click', toggleTheme);
+    let storedTheme = 'light';
+    try { storedTheme = localStorage.getItem('swiss-theme') || 'light'; } catch (e) {}
+    setTheme(storedTheme);
+
+    // ==================== 2. Year & Mobile Menu ====================
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    menuBtn.addEventListener('click', () => {
+      const hidden = mobileNav.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!hidden));
+    });
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileNav.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ==================== 3. Active Section Indicator ====================
+    const navLinks = document.querySelectorAll('header nav a[data-section]');
+    const sections = ['impact', 'architecture', 'experience', 'skills', 'credentials', 'contact'];
+    const secObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => link.classList.toggle('active', link.dataset.section === id));
+        }
+      });
+    }, { rootMargin: '-25% 0px -60% 0px' });
+
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) secObserver.observe(el);
+    });
+
+    // ==================== 4. Interactive 6-Stage Architecture Blueprint ====================
+    const archStages = {
+      ingest: {
+        code: 'STAGE 01',
+        role: 'EVENT INGESTION',
+        title: 'Ingest',
+        desc: 'High-volume event streams from Kafka / AWS MSK, operational databases, and APIs engineered for durability, schema contracts, and zero data loss.',
+        stack: ['Apache Kafka', 'AWS MSK', 'Debezium', 'Schema Registry'],
+        principles: [
+          'Exactly-once semantics with idempotent producers',
+          'Backpressure handling and dead-letter topic isolation',
+          'Metadata-driven CDC and batch ingestion patterns'
+        ]
+      },
+      process: {
+        code: 'STAGE 02',
+        role: 'STATEFUL STREAMING',
+        title: 'Process',
+        desc: 'Sub-minute stateful stream processing for real-time enrichment, windowing, deduplication, and complex event transformations at scale.',
+        stack: ['Apache Flink', 'Spark Structured Streaming', 'PySpark', 'Scala'],
+        principles: [
+          'Event-time watermarks for late-arriving data accuracy',
+          'Checkpointing and savepoints for fault-tolerant recovery',
+          'Unified batch and streaming transformation logic'
+        ]
+      },
+      lakehouse: {
+        code: 'STAGE 03',
+        role: 'UNIFIED STORAGE & GOVERNANCE',
+        title: 'Lakehouse',
+        desc: 'Medallion Delta Lake architecture providing ACID reliability, time travel, and fine-grained Unity Catalog governance across multi-cloud storage.',
+        stack: ['Delta Lake', 'Unity Catalog', 'Databricks', 'S3 / ADLS Gen2'],
+        principles: [
+          'ACID transactions, schema evolution, and SCD Type 1/2',
+          'Centralized RBAC, column/row masking, and audit logs',
+          'Liquid clustering and optimized Parquet file layouts'
+        ]
+      },
+      trust: {
+        code: 'STAGE 04',
+        role: 'QUALITY & OBSERVABILITY',
+        title: 'Trust',
+        desc: 'Continuous data quality validation, automated quarantine, and metadata-driven Audit, Balance, and Control (ABC) frameworks.',
+        stack: ['Databricks DQX', 'Lineage', 'ABC Framework', 'Observability'],
+        principles: [
+          'Proactive rule enforcement preventing downstream defects',
+          'End-to-end column-level lineage and SLA monitoring',
+          'Automated alerting and reconciliation checkpoints'
+        ]
+      },
+      enable: {
+        code: 'STAGE 05',
+        role: 'SELF-SERVICE & AI AUTOMATION',
+        title: 'Enable',
+        desc: 'Accelerating engineering squads and business analysts with AI-assisted ETL automation, semantic layers, and reusable platform templates.',
+        stack: ['Databricks Genie', 'Claude Code', 'Git PR Automation', 'Standards'],
+        principles: [
+          'Closed-loop AI workflows for ETL, DQX rules, and PRs',
+          'Natural-language self-service analytics via Genie',
+          'Golden-path CI/CD templates for rapid squad onboarding'
+        ]
+      },
+      optimize: {
+        code: 'STAGE 06',
+        role: 'FINOPS & PERFORMANCE',
+        title: 'Optimize',
+        desc: 'Built-in cloud FinOps ensuring predictable compute and storage economics without compromising sub-minute SLAs.',
+        stack: ['FinOps', 'S3 Lifecycle', 'Auto-optimize', 'Serverless Compute'],
+        principles: [
+          'Cluster right-sizing, photon acceleration, and spot policies',
+          'Automated S3/ADLS tiering and vacuum retention policies',
+          'Continuous cost attribution per squad and workload'
+        ]
+      }
+    };
+
+    const archBtns = document.querySelectorAll('.arch-stage-btn');
+    const archCode = document.getElementById('arch-code');
+    const archRole = document.getElementById('arch-role-label');
+    const archTitle = document.getElementById('arch-title');
+    const archDesc = document.getElementById('arch-desc');
+    const archStack = document.getElementById('arch-stack');
+    const archPrinciples = document.getElementById('arch-principles');
+
+    function renderStage(key) {
+      const data = archStages[key];
+      if (!data) return;
+
+      archBtns.forEach(btn => {
+        btn.setAttribute('aria-selected', String(btn.dataset.stage === key));
+      });
+
+      archCode.textContent = data.code;
+      archRole.textContent = data.role;
+      archTitle.textContent = data.title;
+      archDesc.textContent = data.desc;
+      archStack.innerHTML = data.stack.map(s => `<span class="spec-tag">${s}</span>`).join('');
+      archPrinciples.innerHTML = data.principles.map(p =>
+        `<li class="flex gap-2.5"><span class="font-mono" style="color: var(--accent);">→</span><span>${p}</span></li>`
+      ).join('');
+    }
+
+    archBtns.forEach(btn => {
+      btn.addEventListener('click', () => renderStage(btn.dataset.stage));
+    });
+    renderStage('ingest');
+
+    // ==================== 5. Copy to Clipboard & Toast ====================
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.style.opacity = '1';
+      toast.style.transform = 'translate(-50%, 0)';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translate(-50%, 16px)';
+      }, 2200);
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied: ${text}`);
+      } catch (e) {
+        showToast('Press Ctrl+C to copy');
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => copyText(btn.dataset.copy));
+    });
+
+    // ==================== 6. System Console (XSS-Safe, Sound Default OFF) ====================
+    const consoleOutput = document.getElementById('console-output');
+    const consoleInput = document.getElementById('console-input');
+    const consoleBody = document.getElementById('console-body');
+    const soundToggle = document.getElementById('sound-toggle');
+    const soundLabel = document.getElementById('sound-label');
+
+    let audioCtx = null;
+    let soundOn = false;
+    try { soundOn = localStorage.getItem('swiss-sfx') === 'on'; } catch (e) {}
+
+    function updateSoundUI() {
+      soundLabel.textContent = soundOn ? 'SFX: ON' : 'SFX: OFF';
+      soundToggle.style.borderColor = soundOn ? 'var(--accent)' : 'var(--border)';
+      soundToggle.style.color = soundOn ? 'var(--accent)' : 'var(--console-muted)';
+    }
+    updateSoundUI();
+
+    soundToggle.addEventListener('click', () => {
+      soundOn = !soundOn;
+      try { localStorage.setItem('swiss-sfx', soundOn ? 'on' : 'off'); } catch (e) {}
+      updateSoundUI();
+    });
+
+    function playClick(freq = 560) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 0.045);
+      } catch (e) {}
+    }
+
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    const consoleCommands = {
+      help: `Available commands:
+  whoami    Profile summary
+  impact    Key measurable outcomes
+  platform  Current real-time platform at SEEK
+  delta     Delta Lake & Unity Catalog expertise
+  certs     9 industry certifications
+  contact   Direct contact channels
+  resume    Open resume PDF
+  clear     Clear console`,
+
+      whoami: `MD Sohrab Ahmed
+Senior Data Engineer & Data Platform Architect
+SEEK · Kuala Lumpur, Malaysia
+Focus: Databricks Lakehouse, Delta Lake, Kafka + Flink, FinOps, AI Workflows`,
+
+      impact: `• Sub-minute latency — Kafka (MSK) + Flink + Databricks platform
+• 84% defect reduction — Production Delta Lake with proactive quality rules
+• 30% cloud cost savings — SAS Enterprise APAC migration to Synapse Serverless
+• +20% delivery velocity — 5+ squads onboarded + Claude Code Git PR automation`,
+
+      platform: `Current Architecture at SEEK:
+• High-throughput real-time streaming: Apache Flink + AWS MSK + Databricks
+• Centralized data quality & observability: Databricks DQX
+• Self-service analytics: Databricks Genie semantic layer
+• AI-driven automation: Claude Code closed-loop ETL & Git PRs
+• FinOps: S3 lifecycle policies + cluster optimization`,
+
+      delta: `Delta Lake & Governance Expertise:
+• ACID transactions, schema evolution & enforcement
+• Time travel, versioning & SCD Type 1/2
+• Unity Catalog RBAC, lineage & audit governance
+• Liquid clustering & file layout optimization`,
+
+      certs: `• Databricks Certified Data Engineer Professional
+• Databricks Certified Platform Architect
+• Microsoft Certified Azure Data Engineer
+• Azure Developer | Power BI Data Analyst Associate | Azure Fundamentals
+• Cloudera CCA Spark and Hadoop Developer
+• SAFe 6 Practitioner | Microsoft Certified Trainer (MCT)`,
+
+      contact: `Location: Kuala Lumpur, Malaysia
+Email:    sohrabahmed@outlook.com
+LinkedIn: linkedin.com/in/sohrabahmed
+GitHub:   github.com/sohrabahmed`,
+
+      resume: null,
+      clear: null
+    };
+
+    const cmdKeys = Object.keys(consoleCommands);
+    let cmdHistory = [];
+    let histIdx = -1;
+
+    function appendLine(text, colorVar = '') {
+      const div = document.createElement('div');
+      div.className = 'whitespace-pre-wrap break-words';
+      if (colorVar) div.style.color = colorVar;
+      div.textContent = text;
+      consoleOutput.appendChild(div);
+      consoleBody.scrollTop = consoleBody.scrollHeight;
+    }
+
+    function appendHTML(htmlStr) {
+      const div = document.createElement('div');
+      div.className = 'whitespace-pre-wrap break-words';
+      div.innerHTML = htmlStr;
+      consoleOutput.appendChild(div);
+      consoleBody.scrollTop = consoleBody.scrollHeight;
+    }
+
+    function runConsoleCommand(raw) {
+      const trimmed = raw.trim();
+      const cmd = trimmed.toLowerCase();
+      const safeCmd = escapeHTML(cmd);
+
+      appendHTML(`<span style="color:var(--console-accent);font-weight:600;">sohrab@data:~$</span> <span style="color:var(--console-muted);">${safeCmd}</span>`);
+      if (!cmd) return;
+
+      if (Object.prototype.hasOwnProperty.call(consoleCommands, cmd)) {
+        if (cmd === 'clear') {
+          consoleOutput.innerHTML = '';
+        } else if (cmd === 'resume') {
+          window.open('resume_md_sohrab_ahmed.pdf', '_blank', 'noopener,noreferrer');
+          appendLine('Opening resume_md_sohrab_ahmed.pdf...', 'var(--console-ok)');
+        } else {
+          appendLine(consoleCommands[cmd]);
+        }
+      } else {
+        appendLine(`Command not found: ${cmd}. Type 'help' or click a CMD chip above.`, 'var(--console-accent)');
+      }
+
+      cmdHistory.push(trimmed);
+      histIdx = cmdHistory.length;
+    }
+
+    // Initial Console Boot Lines
+    appendLine('SYSTEM CONSOLE v2.6 // SWISS ARCHITECTURAL BLUEPRINT', 'var(--console-muted)');
+    appendLine('✓ Lakehouse & Streaming modules initialized', 'var(--console-ok)');
+    appendLine("Type 'help' or select a quick command above.", 'var(--console-muted)');
+
+    document.querySelectorAll('.cmd-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        playClick(420);
+        runConsoleCommand(chip.dataset.cmd);
+        consoleInput.focus();
+      });
+    });
+
+    consoleInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        playClick(340);
+        const val = consoleInput.value;
+        consoleInput.value = '';
+        runConsoleCommand(val);
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+        const cur = consoleInput.value.trim().toLowerCase();
+        if (!cur) return;
+        const match = cmdKeys.find(k => k.startsWith(cur));
+        if (match) {
+          consoleInput.value = match;
+          playClick(620);
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (histIdx > 0) {
+          histIdx--;
+          consoleInput.value = cmdHistory[histIdx];
+        }
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (histIdx < cmdHistory.length - 1) {
+          histIdx++;
+          consoleInput.value = cmdHistory[histIdx];
+        } else {
+          histIdx = cmdHistory.length;
+          consoleInput.value = '';
+        }
+      } else if (e.key.length === 1) {
+        playClick(580);
+      }
+    });
+
+    consoleBody.addEventListener('click', () => consoleInput.focus());
+
+    // ==================== 7. Command Palette (⌘K) ====================
+    const palette = document.getElementById('cmd-palette');
+    const cmdInput = document.getElementById('cmd-input');
+    const cmdResults = document.getElementById('cmd-results');
+    const cmdBtn = document.getElementById('cmd-btn');
+
+    const paletteItems = [
+      { name: '01 / Impact', type: 'Section', id: 'impact' },
+      { name: '02 / Architecture Blueprint', type: 'Section', id: 'architecture' },
+      { name: '03 / Experience', type: 'Section', id: 'experience' },
+      { name: '04 / Skills Matrix', type: 'Section', id: 'skills' },
+      { name: '05 / Credentials', type: 'Section', id: 'credentials' },
+      { name: '06 / Contact', type: 'Section', id: 'contact' },
+      { name: 'Toggle Architectural Paper / Blueprint Slate', type: 'Action', action: toggleTheme },
+      { name: 'Copy Email (sohrabahmed@outlook.com)', type: 'Action', action: () => copyText('sohrabahmed@outlook.com') },
+      { name: 'Download Resume (PDF)', type: 'Link', action: () => window.open('resume_md_sohrab_ahmed.pdf', '_blank', 'noopener,noreferrer') },
+      { name: 'Open LinkedIn Profile', type: 'Link', action: () => window.open('https://linkedin.com/in/sohrabahmed', '_blank', 'noopener,noreferrer') },
+      { name: 'Open GitHub Profile', type: 'Link', action: () => window.open('https://github.com/sohrabahmed', '_blank', 'noopener,noreferrer') }
+    ];
+
+    let filtered = [...paletteItems];
+    let activeIndex = 0;
+
+    function openPalette() {
+      palette.classList.remove('hidden');
+      palette.classList.add('flex');
+      cmdInput.value = '';
+      activeIndex = 0;
+      renderPalette('');
+      cmdInput.focus();
+    }
+
+    function closePalette() {
+      palette.classList.add('hidden');
+      palette.classList.remove('flex');
+    }
+
+    function triggerItem(item) {
+      if (!item) return;
+      if (item.action) item.action();
+      else if (item.id) document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' });
+      closePalette();
+    }
+
+    function renderPalette(q) {
+      const query = q.trim().toLowerCase();
+      filtered = paletteItems.filter(i => i.name.toLowerCase().includes(query) || i.type.toLowerCase().includes(query));
+      if (activeIndex >= filtered.length) activeIndex = 0;
+
+      if (!filtered.length) {
+        cmdResults.innerHTML = `<div class="px-4 py-6 text-center font-mono text-xs" style="color: var(--ink-muted);">No matching commands</div>`;
+        return;
+      }
+
+      cmdResults.innerHTML = filtered.map((item, idx) => `
+        <button type="button" role="option" aria-selected="${idx === activeIndex}" data-idx="${idx}"
+                class="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-sm transition-colors cursor-pointer ${idx === activeIndex ? 'cmd-item-active' : ''}"
+                style="color: var(--ink-secondary);">
+          <span class="font-medium">${item.name}</span>
+          <span class="font-mono text-[10px] uppercase tracking-wider" style="color: var(--ink-muted);">${item.type}</span>
+        </button>
+      `).join('');
+    }
+
+    cmdBtn.addEventListener('click', openPalette);
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        palette.classList.contains('hidden') ? openPalette() : closePalette();
+      }
+      if (e.key === 'Escape' && !palette.classList.contains('hidden')) closePalette();
+    });
+
+    cmdInput.addEventListener('input', (e) => {
+      activeIndex = 0;
+      renderPalette(e.target.value);
+    });
+
+    cmdInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (filtered.length) {
+          activeIndex = (activeIndex + 1) % filtered.length;
+          renderPalette(cmdInput.value);
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (filtered.length) {
+          activeIndex = (activeIndex - 1 + filtered.length) % filtered.length;
+          renderPalette(cmdInput.value);
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        triggerItem(filtered[activeIndex]);
+      }
+    });
+
+    cmdResults.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-idx]');
+      if (btn) triggerItem(filtered[Number(btn.dataset.idx)]);
+    });
+
+    palette.addEventListener('click', (e) => {
+      if (e.target === palette) closePalette();
+    });
+  </script>
 </body>
 </html>
